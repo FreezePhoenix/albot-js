@@ -397,7 +397,7 @@ Game.prototype.init = async function () {
 				}
 			} else if (data.hid == "Rael") {
 				if (data.source == 'burn') {
-					entBaseDamage += data.damage;
+					entBurnDamage += data.damage;
 				} else {
 					entBaseDamage += data.damage ?? 0;
 				}
