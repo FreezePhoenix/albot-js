@@ -389,20 +389,17 @@ Game.prototype.init = async function () {
 				if (data.source == 'cleave') {
 					cleaveDamage += data.damage;
 				} else if (data.source == 'burn') {
-					if (entities[data.id]?.mtype == 'ent') {
-						entBurnDamage += data.damage;
-					}
 					burnDamage += data.damage;
 				} else if (data.splash) {
-					if (entities[data.id]?.mtype == 'ent') {
-						entBlastDamage += data.damage;
-					}
 					blastDamage += data.damage;
 				} else {
-					if (entities[data.id]?.mtype == 'ent') {
-						entBaseDamage += data.damage;
-					}
 					baseDamage += data.damage ?? 0;
+				}
+			} else if (data.hid == "Rael") {
+				if (data.source == 'burn') {
+					entBaseDamage += data.damage;
+				} else {
+					entBaseDamage += data.damage ?? 0;
 				}
 			}
 			if (data.id == character.id) {
