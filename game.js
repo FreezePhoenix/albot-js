@@ -560,13 +560,6 @@ Game.prototype.init = async function () {
                 'server',
                 glob.server_region + ' ' + glob.server_identifier
             );
-
-			socket.onAny((...args) => {
-				if(args[0] == "entities") {
-					entBaseDamage += ((JSON.stringify(args[1].monsters))).length;
-					entBlastDamage += ((JSON.stringify(args[1].players))).length;
-				}
-			});
 			// socket.emit = (...args) => {
 			// 	entBlastDamage += JSON.stringify(args).length;
 			// 	initialemit.call(socket, ...args);
